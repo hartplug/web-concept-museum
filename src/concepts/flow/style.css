@@ -1,0 +1,32 @@
+.flow { --paper: #f3eee0; --gold: #d6b884; --ink: #050505; background: var(--ink); color: var(--paper); font-family: 'Space Grotesk Variable', sans-serif; }
+.flow-canvas, .flow-vignette, .flow-grain { position: fixed; inset: 0; }
+.flow-vignette, .flow-grain { pointer-events: none; }
+.flow-vignette { background: radial-gradient(ellipse at 50% 45%, rgb(5 5 5 / 0.2) 20%, rgb(5 5 5 / 0.74)); }
+.flow-grain { opacity: 0.05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.flow-content { position: relative; }
+.flow-head { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 28px clamp(22px, 5vw, 72px); font-size: 14px; }
+.flow-head b { font: italic 400 32px/1 'Instrument Serif', serif; }
+.flow section { min-height: 100vh; padding: 14vh clamp(22px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; }
+.flow em { font-style: italic; background: linear-gradient(100deg, #fbf6ea, #f1dcb2 60%, #e2bd7c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.06em; }
+.flow [data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+.flow [data-reveal].in { opacity: 1; transform: none; }
+.flow .flow-hero { justify-content: flex-end; }
+.flow h1 { font: italic 400 clamp(80px, 17vw, 290px) / 0.78 'Instrument Serif', serif; letter-spacing: -0.045em; margin-left: -0.03em; text-shadow: 0 0 60px rgb(5 5 5 / 0.4); }
+.flow h1 em { display: block; text-align: right; filter: drop-shadow(0 2px 22px rgb(5 5 5 / 0.75)); }
+.flow-hero p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; max-width: 22em; margin-top: 46px; }
+.flow-hero .hint { font-size: 13px; color: var(--gold); margin-top: 18px; }
+.flow-manifesto p { font: italic 400 clamp(36px, 6vw, 96px) / 1.03 'Instrument Serif', serif; max-width: 13em; }
+.flow .flow-pillars { display: grid; grid-template-columns: repeat(3, 1fr); align-content: end; }
+.flow-pillars article { padding: 26px 34px 40px 0; border-top: 1px solid rgb(243 238 224 / 0.5); text-shadow: 0 0 18px rgb(5 5 5 / 0.7); }
+.flow-pillars h2 { font: italic 400 clamp(30px, 3vw, 46px) / 1 'Instrument Serif', serif; margin-bottom: 60px; }
+.flow-pillars p { line-height: 1.6; max-width: 23em; }
+.flow .flow-quote { align-items: flex-end; }
+.flow-quote blockquote { font: italic 400 clamp(32px, 4.6vw, 74px) / 1.08 'Instrument Serif', serif; max-width: 12em; text-align: right; }
+.flow .flow-cta { align-items: center; text-align: center; gap: 38px; }
+.flow-cta h2 { font: 400 clamp(50px, 9vw, 150px) / 0.92 'Instrument Serif', serif; letter-spacing: -0.03em; }
+.flow-cta button { background: var(--paper); color: var(--ink); font-weight: 500; border-radius: 99px; padding: 17px 34px; }
+.flow-cta button:hover { background: var(--gold); }
+@media (max-width: 767px) { .flow .flow-pillars { grid-template-columns: 1fr; gap: 10px; align-content: center; } .flow-pillars h2 { margin-bottom: 12px; } .flow h1 em { text-align: left; } }
+
+/* The fallback image sits behind gold type. */
+.scene--still { filter: brightness(0.42); }
