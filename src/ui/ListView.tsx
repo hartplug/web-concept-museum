@@ -11,7 +11,7 @@ export function ListView({ short, hallOk, missing, onHall }: { short: ReturnType
       <header><h1>Museum of Web Concepts</h1><div className="tools">{hallOk && <button onClick={() => onHall()}><Box size={17} /><span>3D museum</span></button>}<button aria-pressed={only} onClick={() => setOnly(!only)}><Bookmark size={17} fill={only ? 'currentColor' : 'none'} /><span>Shortlist ({short.ids.length})</span></button></div></header>
       {!hallOk && <p className="notice" role="status">This browser can’t show the 3D museum, so you’re seeing the list. Previews that rely on WebGL show a still image of the scene.</p>}
       {missing && <p className="notice" role="status">There’s no concept at that address. Pick one below.</p>}
-      <p className="lede">Seventeen landing-page ideas, each a working preview and none a finished site. Open them, shortlist the ones worth building, then compare.</p>
+      <p className="lede">Eleven landing-page ideas, each a working preview and none a finished site. Open them, shortlist the ones worth building, then compare.</p>
       {shown.length === 0 && <p className="empty">Nothing shortlisted yet. Use the bookmark on any concept to keep it here. <button onClick={() => setOnly(false)}>Show all concepts</button></p>}
       <ul>{shown.map((c) => { const saved = short.ids.includes(c.id); return (
         <li key={c.id}><a className="pic" href={`#/c/${c.id}`} tabIndex={-1} aria-hidden="true"><img src={asset(`posters/${c.id}.jpg`)} alt="" loading="lazy" width="1280" height="800" /></a>
